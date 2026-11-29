@@ -15,7 +15,7 @@ Keep in sync with `site/assets/css/styles.css`. Do not "improve" into slop.
 CSS custom properties on `:root` (`site/assets/css/styles.css`):
 
 ```css
---navy:#0d2138;  --navy2:#15324f;  --blue:#1766a8;  --teal:#0f8b8d;
+--navy:#0d2138;  --navy2:#15324f;  --blue:#1766a8;  --teal:#0d797b;
 --amber:#e8a13a; --ink:#16232f;    --muted:#5d6d7d;  --line:#dce4ea;
 --bg:#f4f7f9;    --card:#fff;       --soft:#eaf2f7;
 ```
@@ -24,6 +24,10 @@ CSS custom properties on `:root` (`site/assets/css/styles.css`):
 - Accent `--blue`; header navy `--navy`→`--navy2`; secondary `--teal`; highlight `--amber`.
 - **Per-category accent** via `.cat[data-cat="…"]` / `.chip[data-filter="…"]` setting
   `--sec` / `--sec-soft`. 10 categories. Don't add ad-hoc colors; reuse tokens.
+- Small text on tinted category surfaces needs ≥4.5:1, so the darker `--sec` /
+  `--teal` / amber-link values (`#0d797b`, `#287b4e`, `#926036`, `#986011`, `#af4379`,
+  `#5a5ec5`, `#9e6915`) are deliberately a shade deeper than the decorative accents they
+  replace; hues are unchanged. Check contrast before lightening them again.
 - Contact/status success green `#1d6334`, `#bfe3c8`, `#eaf7ee`; prohibition/error `#c0392b`.
 - WCAG AA contrast on text. `color-scheme: light`. No dark mode.
 
@@ -40,14 +44,22 @@ CSS custom properties on `:root` (`site/assets/css/styles.css`):
 ## Spacing & layout
 
 - `--wrap` content max `1320px`, `.wrap` padding `0 20px`; main `.wrap`.
-- `8px` base rhythm; spacing tokens `--sp-1:8px`, `--sp-2:16px`, `--sp-3:24px`.
+- `8px` base rhythm; spacing tokens `--sp-1:8px`, `--sp-2:16px`, `--sp-3:24px`,
+  `--tap:44px`, `--stick-offset` (kept in sync with the sticky toolbar by `app.js`).
   `@page{size:A4;margin:12mm 10mm}` print.
-- `@media(max-width:900/760/640px)` responsive. Toolbar `position:sticky`, inset by
-  `--sp-3` (`--sp-2` on mobile) so search/actions/chips never touch its edges. Search and
-  action buttons wrap as one centered group; chips use `justify-content:safe center`,
-  keep horizontal scroll on narrow screens, and scroll focused chips inside the same inset.
-  Controls share a 44px minimum height.
-- `.qa-list`, `.qgrid`, `.pdf-grid`, `.form-grid`, `.tblwrap` for tables (horizontal scroll).
+- `@media(max-width:900/760/640px)` responsive. `viewport-fit=cover`; `env(safe-area-inset-*)`
+  on `.wrap`, header, language switch and toolbar. Toolbar `position:sticky` (`--sp-3`
+  inset desktop, `12px` phone); search and action buttons wrap as one centered group on
+  desktop. Chips use `justify-content:safe center` and **wrap onto centered rows on
+  desktop/tablet**, so no scrollbar is needed and every filter is visible at once;
+  `scroll-margin`/`--stick-offset` follow the resulting toolbar height. Only phones
+  (`≤640px`) keep a single swipeable chip row.
+  On phones (`≤640px`) the toolbar becomes a two-row 44px grid: full-width search above
+  three icon-only action buttons plus the scrollable chip strip. The button labels stay
+  in the DOM as visually-hidden accessible names. Short landscape (`≤900px` wide,
+  `≤520px` tall) makes the toolbar static so it cannot eat the viewport.
+- `.qa-list`, `.qgrid`, `.pdf-grid`, `.form-grid`, `.tblwrap` for tables (horizontal scroll,
+  `tabindex="0"` for keyboard scrolling).
 
 ## Components (existing; reuse)
 
@@ -83,6 +95,10 @@ Semantic `header/main/section/footer`, `aria-labelledby`, `role="group"`, `aria-
 `aria-pressed`, `aria-live="polite"`, `role="status"`, `aria-hidden`, `alt`, `lang`,
 `width/height`, `focus-visible`, `hidden`, skip link, `<noscript>`-safe reading Greek.
 `prefers-reduced-motion`. Contrast ≥ AA. `target="_blank"` + `rel="noopener"`.
+Phone: interactive targets ≥44px (language buttons, chips, clear, links, action icons),
+16px form inputs/textarea to prevent iOS focus zoom, `-webkit-tap-highlight-color` and
+`:active` feedback on coarse pointers, safe-area-aware fixed back-to-top and skip link.
+Deep-link `scroll-margin-top` uses `--stick-offset` from measured toolbar height.
 
 ## Assets
 
