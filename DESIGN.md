@@ -87,7 +87,9 @@ CSS custom properties on `:root` (`site/assets/css/styles.css`):
   `empty` live region, `/` focus, `Esc`, `clearSearch`.
 - **Language** `setLang`, persisted `faq-lang`, `aria-pressed`, `applyLangAttributes`.
 - **Print** `beforeprint`/`afterprint`, `syncPrintLang`, auto-expand, print button.
-- **Contact** `mailto:` + Clipboard API + `esc()`, `form.reportValidity`, no server.
+- **Contact** `mailto:` + Clipboard API + `esc()`, `form.reportValidity`, no server. Submit
+  shows the escaped fallback link, scrolls it into view, and opens the mail client via a
+  temporary anchor (more reliable than `window.location.href` for external protocols).
 - **Back-to-top**, `prefers-reduced-motion`, focus management.
 - **localStorage** `faq-lang`, `faq-visits` in `try/catch`; no cookies; local-only counter.
 

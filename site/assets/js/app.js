@@ -18,7 +18,7 @@
       logoAlt: 'Λογότυπο Αντώνη Μπαστάκη — Διπλ. Μηχανολόγος Μηχανικός',
       cardAlt: 'Επαγγελματική κάρτα Αντώνη Μπαστάκη',
       name: 'Ονοματεπώνυμο: ', phone: 'Τηλέφωνο: ', to: 'Προς: ',
-      ready: url => 'Το μήνυμα είναι έτοιμο. <a href="' + url + '">Ανοίξτε το πρόγραμμα e-mail σας ↗</a>' +
+      ready: url => 'Το μήνυμα είναι έτοιμο. <a href="' + esc(url) + '">Ανοίξτε το πρόγραμμα e-mail σας ↗</a>' +
              '<span class="small">Αν δεν άνοιξε αυτόματα, πατήστε τον παραπάνω σύνδεσμο ή «Αντιγραφή μηνύματος».</span>',
       copied: 'Το μήνυμα αντιγράφηκε. Μπορείτε να το επικολλήσετε σε όποιο e-mail πρόγραμμα χρησιμοποιείτε.',
       failed: text => 'Δεν ήταν δυνατή η αυτόματη αντιγραφή. Επιλέξτε και αντιγράψτε το παρακάτω κείμενο:' +
@@ -33,7 +33,7 @@
       logoAlt: 'Antonis Bastakis logo — Dipl. Mechanical Engineer',
       cardAlt: 'Business card of Antonis Bastakis',
       name: 'Full name: ', phone: 'Telephone: ', to: 'To: ',
-      ready: url => 'Your message is ready. <a href="' + url + '">Open your e-mail program ↗</a>' +
+      ready: url => 'Your message is ready. <a href="' + esc(url) + '">Open your e-mail program ↗</a>' +
              '<span class="small">If it did not open automatically, click the link above or "Copy message".</span>',
       copied: 'Message copied. You can paste it into any e-mail program you use.',
       failed: text => 'Automatic copying was not possible. Select and copy the text below:' +
@@ -190,14 +190,23 @@
       const url = 'mailto:' + addr + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
       return { body: body, url: url };
     };
-    const show = html => { status.innerHTML = html; status.hidden = false; };
+    const show = html => {
+      status.innerHTML = html;
+      status.hidden = false;
+      status.scrollIntoView({ block: 'nearest' });
+    };
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       if (!form.reportValidity()) return;
       const data = build();
       show(I18N[lang()].ready(data.url));
-      window.location.href = data.url;
+      const link = document.createElement('a');
+      link.href = data.url;
+      link.hidden = true;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
     });
 
     document.getElementById('copyMsg').addEventListener('click', async () => {
