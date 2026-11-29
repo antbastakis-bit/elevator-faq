@@ -39,6 +39,10 @@ jobs:
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v5
+        with:
+          # Try to enable GitHub Pages automatically (requires pages: write + a token that can enable Pages).
+          # If this still fails, enable it manually: Settings → Pages → Source: GitHub Actions.
+          enablement: true
 
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
