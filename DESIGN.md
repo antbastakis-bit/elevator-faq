@@ -48,9 +48,10 @@ CSS custom properties on `:root` (`site/assets/css/styles.css`):
   `--tap:44px`, `--stick-offset:12px` (small breathing room for deep links).
   `@page{size:A4;margin:12mm 10mm}` print.
 - `@media(max-width:900/760/640px)` responsive. `viewport-fit=cover`; `env(safe-area-inset-*)`
-  on `.wrap`, header, language switch and toolbar. Toolbar is **`position:static`**: it
-  scrolls away with the page instead of staying pinned (`--sp-3` inset desktop, `12px`
-  phone); search and action buttons wrap as one centered group on desktop. Chips use
+  on `.wrap`, header, language switch and toolbar. Toolbar is **`position:relative`**
+  (`z-index:20` so its negative margin stays above the positioned header): it scrolls away
+  with the page instead of staying pinned (`--sp-3` inset desktop, `12px` phone); search
+  and action buttons wrap as one centered group on desktop. Chips use
   `justify-content:safe center` and **wrap onto centered rows on desktop/tablet**, so no
   scrollbar is needed and every filter is visible at once. Only phones (`≤640px`) keep a
   single swipeable chip row. `.chips` hides its scrollbar in every browser
@@ -67,7 +68,7 @@ CSS custom properties on `:root` (`site/assets/css/styles.css`):
 - **`header`** gradient navy; `.badge`, `.sub`, `.meta`, `.header-contact`, `.header-brand`,
   `.brand-line`, logo + `apple-touch-icon`, `.lang-switch` (`.lang-btn`, `aria-pressed`,
   inline SVG flags, `focus-visible`), `.skip-link`.
-- **`.toolbar`** static: `.search` (icon, `input#q`, `.search-clear`), `.btn` (`.primary`),
+- **`.toolbar`** relative/in-flow: `.search` (icon, `input#q`, `.search-clear`), `.btn` (`.primary`),
   `.chips`/`.chip` (`.active`, `data-filter`, overflow-x), `#openAll/#closeAll/#printBtn`.
 - **`.cat`** section: `.cat-head`, `.cat-icon`, `.cat-sub`, `data-cat`, per-section `--sec`.
 - **`.qa`** `<details>`: `.qnum`, `.qtext`, `.plus`, `.ans`, `.src`, `.mark`, `.hint`, `.tblwrap`.

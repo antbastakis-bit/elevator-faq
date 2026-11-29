@@ -58,7 +58,7 @@ header p.sub{margin:12px 0 0;max-width:680px;color:#c9dae8;font-size:1.03rem}
 .header-contact b{color:#fff}
 
 /* Toolbar */
-.toolbar{position:static;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 4px 18px rgba(13,33,56,.06);margin-top:-46px;padding:var(--sp-2) var(--sp-3);border-radius:12px;max-width:1280px;margin-left:auto;margin-right:auto}
+.toolbar{position:relative;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 4px 18px rgba(13,33,56,.06);margin-top:-46px;padding:var(--sp-2) var(--sp-3);border-radius:12px;max-width:1280px;margin-left:auto;margin-right:auto}
 .searchrow{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center;justify-content:center}
 .search{position:relative;flex:1 1 320px;max-width:520px;min-width:220px}
 .search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:17px;height:17px;stroke:var(--muted);pointer-events:none}
