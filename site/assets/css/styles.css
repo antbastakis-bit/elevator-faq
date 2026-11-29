@@ -72,7 +72,8 @@ header p.sub{margin:12px 0 0;max-width:680px;color:#c9dae8;font-size:1.03rem}
 .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
 .btn.primary:hover{background:#11588f;color:#fff}
 .btn svg{display:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:var(--sp-2);overflow-x:visible;justify-content:safe center;padding-bottom:4px;scroll-padding-inline:var(--sp-3)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:var(--sp-2);overflow-x:visible;justify-content:safe center;padding-bottom:4px;scroll-padding-inline:var(--sp-3);scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
 .chip{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:10px 14px;min-height:var(--tap);font:inherit;font-size:.82rem;color:var(--muted);cursor:pointer;flex:0 0 auto;white-space:nowrap}
 .chip:hover{border-color:var(--blue);color:var(--blue)}
 .chip.active{background:var(--navy);border-color:var(--navy);color:#fff}
@@ -226,7 +227,7 @@ footer .visits-badge{height:18px;width:auto;vertical-align:middle;opacity:.85;bo
   .search-actions .btn{display:grid;place-items:center;width:var(--tap);height:var(--tap);min-height:var(--tap);padding:0}
   .search-actions .btn svg{display:block}
   .search-actions .btn-label{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-  .chips{grid-column:2;grid-row:2;min-height:var(--tap);margin-top:0;padding-bottom:0;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;scroll-padding-inline:0;scroll-snap-type:x proximity;scrollbar-width:thin}
+  .chips{grid-column:2;grid-row:2;min-height:var(--tap);margin-top:0;padding-bottom:0;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;scroll-padding-inline:0;scroll-snap-type:x proximity;scrollbar-width:none}
   .chip{min-height:var(--tap);padding:9px 14px;font-size:.875rem;scroll-snap-align:start}
   .btn{font-size:.875rem}
   .cat{padding:16px}

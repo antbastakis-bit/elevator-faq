@@ -53,7 +53,9 @@ CSS custom properties on `:root` (`site/assets/css/styles.css`):
   desktop. Chips use `justify-content:safe center` and **wrap onto centered rows on
   desktop/tablet**, so no scrollbar is needed and every filter is visible at once;
   `scroll-margin`/`--stick-offset` follow the resulting toolbar height. Only phones
-  (`≤640px`) keep a single swipeable chip row.
+  (`≤640px`) keep a single swipeable chip row. `.chips` hides its scrollbar in every
+  browser (`scrollbar-width:none` + `::-webkit-scrollbar`); swiping/keyboard scrolling
+  still works.
   On phones (`≤640px`) the toolbar becomes a two-row 44px grid: full-width search above
   three icon-only action buttons plus the scrollable chip strip. The button labels stay
   in the DOM as visually-hidden accessible names. Short landscape (`≤900px` wide,
