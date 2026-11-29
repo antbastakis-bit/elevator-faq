@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Sitemap is generated; when self-hosting, point this at your absolute site URL, e.g.:
+# Sitemap: https://example.com/sitemap.xml

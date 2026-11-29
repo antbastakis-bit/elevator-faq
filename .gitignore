@@ -1,5 +1,23 @@
-.opencode/
+# Git
+node_modules/
+dist/
+build/
+.out/
+coverage/
+*.log
 .DS_Store
 Thumbs.db
+
+# Impeccable runtime state (keep shared artifacts: PRODUCT.md, DESIGN.md, .impeccable/config.json)
+.impeccable/
+!.impeccable/config.json
+!.impeccable/live/
+!.impeccable/live/config.json
+!.impeccable/design.json
+!.impeccable/surfaces/
+!.impeccable/critique/
+!.impeccable/critique/ignore.md
+
+# generated previews / caches
+_preview_test.html
 *.tmp
-*.log

@@ -1,0 +1,31 @@
+# .gitattributes — normalize line endings, mark binaries
+
+* text=auto eol=lf
+
+# Explicit text
+*.html text diff=html
+*.css text
+*.js text
+*.mjs text
+*.json text
+*.webmanifest text
+*.md text
+*.txt text
+*.svg text
+*.xml text
+*.yml text
+*.yaml text
+
+# Explicit binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.eot binary

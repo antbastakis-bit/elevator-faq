@@ -1,0 +1,45 @@
+MIT License
+
+Copyright (c) 2026 Αντώνης Μπαστάκης / Antonis Bastakis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+## Scope & notes
+
+**What "the Software" means here.** The MIT grant above covers the site's source code and
+repository scaffolding: `site/` HTML/CSS/JS structure, `scripts/`, `.github/`, configuration
+files, `README`/`CONTRIBUTING`/`AGENTS`, `PRODUCT.md`/`DESIGN.md`, and the `.opencode/`
+scaffolding you add yourself.
+
+**Page content.** The elevator Q&A text, guides, and brand assets (logo, business card, previews)
+in `site/` are © Αντώνης Μπαστάκης / Antonis Bastakis, provided for informational use. Reusing
+the *legal information* does not make it accurate; it is **not legal advice**. Attribution is
+appreciated; for official interpretation contact the competent Directorate of Development
+(Δ/νση Ανάπτυξης) or an accredited inspection body.
+
+**Third-party materials in `site/assets/docs/`.** Some bundled PDFs are public Greek
+administrative documents (ΚΥΑ οικ. Φ.Α/9.2/Οικ.28425/1245/22-12-2008, ΦΕΚ 2604/Β) issued by
+Greek public authorities; they remain subject to the rights of the issuing authorities.
+Original prohibition signs are provided for reproduction; verify against current law.
+
+**Vendored skill.** `.opencode/skills/impeccable/` is **Impeccable** by Paul Bakaus, licensed
+**Apache-2.0**; see `.opencode/skills/impeccable/LICENSE` and `NOTICE.md`. It is not covered by
+the MIT license above; retain those notices.

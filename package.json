@@ -1,0 +1,23 @@
+{
+  "name": "elevator-faq",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bilingual (Greek/English) static FAQ on Greek elevator legislation, inspection, maintenance, safety and non-compliance. Zero-build.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://github.com/antbastakis-bit/elevator-faq",
+  "repository": { "type": "git", "url": "git+https://github.com/antbastakis-bit/elevator-faq.git" },
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "dev": "node scripts/serve.mjs",
+    "check": "node scripts/check-links.mjs",
+    "check-links": "node scripts/check-links.mjs",
+    "detect": "npx --yes impeccable detect site",
+    "impeccable": "npx --yes impeccable",
+    "test": "node scripts/check-links.mjs"
+  },
+  "keywords": ["elevator", "lift", "faq", "greece", "static", "i18n", "greek", "accessibility"],
+  "author": "Αντώνης Μπαστάκης / Antonis Bastakis",
+  "files": ["site", "scripts"]
+}

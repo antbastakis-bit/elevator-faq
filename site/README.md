@@ -1,0 +1,46 @@
+# `site/` — the deployable website
+
+This directory **is** the published site. It's plain HTML + CSS + JS: no build step, no
+dependencies, no external requests. Publish **this folder** as the site root on any static host,
+or deploy it with GitHub Pages via [`../.github/workflows/pages.yml`](../.github/workflows/pages.yml).
+
+## Preview
+
+```sh
+node ../scripts/serve.mjs --root .      # http://localhost:4321
+python -m http.server -d . 8000         # any static server works
+# or open index.html directly
+```
+
+## Structure
+
+```text
+site/
+├── index.html            # the page (Greek default + English; all content inline; JSON-LD)
+├── 404.html              # custom 404 (works on project pages & custom domains)
+├── favicon.svg
+├── site.webmanifest      # PWA manifest
+├── robots.txt
+├── .nojekyll             # GitHub Pages: don't run Jekyll
+├── _headers              # security/cache headers for Netlify/Cloudflare (ignored by Pages)
+└── assets/
+    ├── css/styles.css    # all styling; CSS custom properties; print + reduced-motion + a11y
+    ├── js/app.js         # dependency-free: language, search, filters, print, contact, back-to-top
+    ├── img/              # logo.png, business-card.jpg, contact-logo.jpg, apple-touch-icon.png,
+    │                     # kya-28425-2008-preview.webp, fek-2604-b-preview.webp
+    └── docs/             # bundled PDFs (KYA 28425/2008, ΦΕΚ 2604/Β, check table, signs)
+```
+
+## URLs
+
+- Root-absolute asset URLs are intentionally avoided; everything is relative to the page, so the
+  site works at `/`, at `/elevator-faq/`, and on custom domains without changes.
+- Deep links: `#<category-id>`, `#qa-<id>`, `#main`, `#related-docs`, `#epikoinonia`.
+- Language: `?` not used; choice persists in `localStorage['faq-lang']`. Default `el`.
+- No `canonical` is hardcoded so it stays correct on any domain; add `<link rel="canonical">`,
+  `og:url`, and a `Sitemap:` line in `robots.txt` when you know your final URL.
+
+## Privacy & safety
+
+No cookies, no third-party scripts/images, no analytics. Contact form = `mailto:` + clipboard,
+never submitted. `localStorage` is wrapped in `try/catch`. See `../DESIGN.md` / `../PRODUCT.md`.
