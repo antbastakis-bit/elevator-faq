@@ -246,4 +246,3 @@ footer .visits-badge{height:18px;width:auto;vertical-align:middle;opacity:.85;bo
 @media(max-width:640px){.to-top{right:12px;bottom:12px}}
 @media print{.to-top,.skip-link{display:none!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.001ms!important;animation-duration:.001ms!important}}
-.more-title{margin:22px 0 10px;font-size:1rem;color:var(--navy)}.resources{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:.92rem}.resources a{color:var(--blue)}

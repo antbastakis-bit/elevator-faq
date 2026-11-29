@@ -57,7 +57,7 @@ CSS custom properties on `:root` (`site/assets/css/styles.css`):
 - **`.panel`**, **`.contact`**, `.who`, `.contact-actions` (`.call`/`.mail`), `.card-shot`,
   `form#contactForm`, `.form-grid`, `.field`, `.status`, `.form-note`, `.btn`, `.links`.
 - **`.pdf-grid`**/`.pdf-card`, `.pdf-thumb`, `.pdf-info`, `.pdf-title/.sub/.desc/.open`.
-- **`.more-title`**, `.resources`; **`.empty`**; **`.to-top`**; `footer`, `.visits`.
+- **`.empty`**; **`.to-top`**; `footer`, `.visits`.
 - `style="margin-top:28px"` inline on `#related-docs`; minimal otherwise.
 
 ## Interaction
