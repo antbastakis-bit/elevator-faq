@@ -18,8 +18,11 @@
       logoAlt: 'Λογότυπο Αντώνη Μπαστάκη — Διπλ. Μηχανολόγος Μηχανικός',
       cardAlt: 'Επαγγελματική κάρτα Αντώνη Μπαστάκη',
       name: 'Ονοματεπώνυμο: ', phone: 'Τηλέφωνο: ', to: 'Προς: ',
-      ready: url => 'Το μήνυμα είναι έτοιμο. <a href="' + esc(url) + '">Ανοίξτε το πρόγραμμα e-mail σας ↗</a>' +
-             '<span class="small">Αν δεν άνοιξε αυτόματα, πατήστε τον παραπάνω σύνδεσμο ή «Αντιγραφή μηνύματος».</span>',
+      ready: (url, hint) => 'Το μήνυμα είναι έτοιμο. <a href="' + esc(url) + '">Ανοίξτε το πρόγραμμα e-mail σας ↗</a>' +
+             (hint ? '<span class="small">' + hint + '</span>' : ''),
+      autoCopied: 'Αντιγράφηκε αυτόματα. Αν το πρόγραμμα e-mail δεν άνοιξε, επικολλήστε το μήνυμα εκεί.',
+      autoFailed: text => 'Δεν ήταν δυνατή η αυτόματη αντιγραφή. Επιλέξτε και αντιγράψτε το κείμενο:' +
+              '<textarea readonly rows="6">' + esc(text) + '</textarea>',
       copied: 'Το μήνυμα αντιγράφηκε. Μπορείτε να το επικολλήσετε σε όποιο e-mail πρόγραμμα χρησιμοποιείτε.',
       failed: text => 'Δεν ήταν δυνατή η αυτόματη αντιγραφή. Επιλέξτε και αντιγράψτε το παρακάτω κείμενο:' +
               '<textarea readonly rows="6">' + esc(text) + '</textarea>'
@@ -33,8 +36,11 @@
       logoAlt: 'Antonis Bastakis logo — Dipl. Mechanical Engineer',
       cardAlt: 'Business card of Antonis Bastakis',
       name: 'Full name: ', phone: 'Telephone: ', to: 'To: ',
-      ready: url => 'Your message is ready. <a href="' + esc(url) + '">Open your e-mail program ↗</a>' +
-             '<span class="small">If it did not open automatically, click the link above or "Copy message".</span>',
+      ready: (url, hint) => 'Your message is ready. <a href="' + esc(url) + '">Open your e-mail program ↗</a>' +
+             (hint ? '<span class="small">' + hint + '</span>' : ''),
+      autoCopied: 'Copied automatically. If your e-mail program did not open, paste the message there.',
+      autoFailed: text => 'Automatic copying was not possible. Select and copy the text below:' +
+              '<textarea readonly rows="6">' + esc(text) + '</textarea>',
       copied: 'Message copied. You can paste it into any e-mail program you use.',
       failed: text => 'Automatic copying was not possible. Select and copy the text below:' +
               '<textarea readonly rows="6">' + esc(text) + '</textarea>'
@@ -195,42 +201,53 @@
       status.hidden = false;
       status.scrollIntoView({ block: 'nearest' });
     };
+    const copyText = async text => {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (err) {}
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.opacity = '0';
+      let ok = false;
+      try {
+        document.body.appendChild(ta);
+        ta.select();
+        ok = document.execCommand('copy');
+      } catch (err) { ok = false; }
+      finally { if (ta.parentNode) ta.parentNode.removeChild(ta); }
+      return ok;
+    };
+    const fullText = body => I18N[lang()].to + addr + '\n' + body;
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       if (!form.reportValidity()) return;
+      const L = I18N[lang()];
       const data = build();
-      show(I18N[lang()].ready(data.url));
+      const text = fullText(data.body);
+      const copyDone = copyText(text);
+      show(L.ready(data.url));
       const link = document.createElement('a');
       link.href = data.url;
       link.hidden = true;
       document.body.appendChild(link);
       link.click();
       link.remove();
+      copyDone.then(ok => show(L.ready(data.url, ok ? L.autoCopied : L.autoFailed(text))));
     });
 
     document.getElementById('copyMsg').addEventListener('click', async () => {
       if (!form.reportValidity()) return;
-      const text = I18N[lang()].to + addr + '\n' + build().body;
-      let ok = false;
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(text);
-          ok = true;
-        }
-      } catch (err) { ok = false; }
-      if (!ok) {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
-        document.body.removeChild(ta);
-      }
-      show(ok ? I18N[lang()].copied : I18N[lang()].failed(text));
+      const L = I18N[lang()];
+      const text = fullText(build().body);
+      const ok = await copyText(text);
+      show(ok ? L.copied : L.failed(text));
     });
   }
 

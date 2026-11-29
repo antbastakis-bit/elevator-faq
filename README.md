@@ -61,7 +61,8 @@ See [Deployment](#deployment).
   `favicon.svg`, `apple-touch-icon`, `site.webmanifest`, `robots.txt`, `404.html`.
 - **Privacy**: no cookies, no third-party tracking, no external scripts/images. The contact form
   does **not** send data to any server — it composes a `mailto:` in the visitor's own mail client,
-  and "copy message" uses the Clipboard API. Visit counting is **local-only** (`localStorage`).
+  copies the message automatically on submit (with a manual fallback), and "copy message" uses the
+  Clipboard API. Visit counting is **local-only** (`localStorage`).
 - **Related documents**: bundled PDFs (KYA 28425/2008, ΦΕΚ 2604/Β) in `site/assets/docs/`.
 - **Repo hygiene**: `README`, `CONTRIBUTING`, `AGENTS.md`, `PRODUCT.md`, `DESIGN.md`, `LICENSE`,
   `.editorconfig`, `.gitattributes`, `.gitignore`, link checker, CI + Pages workflows.
