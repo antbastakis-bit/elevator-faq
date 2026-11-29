@@ -62,8 +62,7 @@ See [Deployment](#deployment).
 - **Privacy**: no cookies, no third-party tracking, no external scripts/images. The contact form
   does **not** send data to any server — it composes a `mailto:` in the visitor's own mail client,
   and "copy message" uses the Clipboard API. Visit counting is **local-only** (`localStorage`).
-- **Related documents**: bundled PDFs (KYA 28425/2008, ΦΕΚ 2604/Β, inspection table, goods-elevator
-  prohibition signs) in `site/assets/docs/`.
+- **Related documents**: bundled PDFs (KYA 28425/2008, ΦΕΚ 2604/Β) in `site/assets/docs/`.
 - **Repo hygiene**: `README`, `CONTRIBUTING`, `AGENTS.md`, `PRODUCT.md`, `DESIGN.md`, `LICENSE`,
   `.editorconfig`, `.gitattributes`, `.gitignore`, link checker, CI + Pages workflows.
 - **[Impeccable](https://impeccable.style)** design skill vendored in
@@ -135,11 +134,17 @@ See [Deployment](#deployment).
 1. checkout,
 2. `node scripts/check-links.mjs` (fails the build on broken local references),
 3. upload `site/` as the Pages artifact,
-4. deploy to GitHub Pages.
+4. deploy to GitHub Pages (`actions/deploy-pages@v5`, with one automatic retry after 45 s —
+   Pages occasionally reports a transient final `deployment_failed` status).
 
 **Enable once:** repo **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 Your site will be at `https://<owner>.github.io/elevator-faq/` (project pages) — relative URLs
 work there unchanged; set a custom domain in Settings → Pages if you have one.
+
+If a deploy still fails with **"Deployment failed, try again later."**, that message comes from
+GitHub Pages, not from this repo: open the failed run in **Actions → pages** and choose
+**Re-run failed jobs** (the artifact from that run is reused). Check
+[githubstatus.com](https://www.githubstatus.com/) if it repeats.
 
 ### Any static host
 
@@ -196,7 +201,7 @@ npm run detect       # npx impeccable detect site   (requires Node)
 Code and repo scaffolding: **MIT** ([`LICENSE`](LICENSE)). Page content (the Q&A, guides and
 brand assets © Αντώνης Μπαστάκης) is provided for informational use; see [`LICENSE`](LICENSE).
 The vendored **Impeccable** skill is **Apache-2.0** with its own `LICENSE`/`NOTICE.md`.
-Bundled PDFs are public Greek administrative documents (ΚΥΑ / ΦΕΚ) or original signs; see
+Bundled PDFs are public Greek administrative documents (ΚΥΑ / ΦΕΚ); see
 [`site/assets/docs/`](site/assets/docs/).
 
 This guide is **informational, not legal advice**. For official interpretation contact the

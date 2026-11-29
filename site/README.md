@@ -28,7 +28,7 @@ site/
     ├── js/app.js         # dependency-free: language, search, filters, print, contact, back-to-top
     ├── img/              # logo.png, business-card.jpg, contact-logo.jpg, apple-touch-icon.png,
     │                     # kya-28425-2008-preview.webp, fek-2604-b-preview.webp
-    └── docs/             # bundled PDFs (KYA 28425/2008, ΦΕΚ 2604/Β, check table, signs)
+    └── docs/             # bundled PDFs (KYA 28425/2008, ΦΕΚ 2604/Β)
 ```
 
 ## URLs
