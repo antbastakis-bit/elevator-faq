@@ -51,7 +51,8 @@ header p.sub{margin:12px 0 0;max-width:680px;color:#c9dae8;font-size:1.03rem}
 .brand-line{margin:10px auto 0;max-width:330px;text-align:center;border-top:1px solid rgba(255,255,255,.22);padding-top:10px}
 .brand-line b{display:block;font-size:.98rem;letter-spacing:.07em;color:#fff;line-height:1.3}
 .brand-line span{display:block;margin-top:3px;font-size:.72rem;letter-spacing:.1em;color:#bcd0e0;line-height:1.4}
-.header-contact{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.88rem;color:#cfe0ee}
+.header-contact{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;font-size:.88rem;color:#cfe0ee}
+.header-contact>span{display:inline-flex;align-items:center;gap:6px;min-height:var(--tap)}
 .header-contact a{color:#9fd0f0;text-decoration:none}
 .header-contact a:hover{text-decoration:underline}
 .header-contact b{color:#fff}

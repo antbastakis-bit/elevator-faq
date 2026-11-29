@@ -97,6 +97,8 @@ Semantic `header/main/section/footer`, `aria-labelledby`, `role="group"`, `aria-
 `aria-pressed`, `aria-live="polite"`, `role="status"`, `aria-hidden`, `alt`, `lang`,
 `width/height`, `focus-visible`, `hidden`, skip link, `<noscript>`-safe reading Greek.
 `prefers-reduced-motion`. Contrast ≥ AA. `target="_blank"` + `rel="noopener"`.
+Header contact items are inline-flex rows with `align-items:center` and a 44px minimum
+height, so emoji, plain text and links share one baseline (no one item sitting higher).
 Phone: interactive targets ≥44px (language buttons, chips, clear, links, action icons),
 16px form inputs/textarea to prevent iOS focus zoom, `-webkit-tap-highlight-color` and
 `:active` feedback on coarse pointers, safe-area-aware fixed back-to-top and skip link.
