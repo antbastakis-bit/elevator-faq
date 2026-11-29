@@ -45,21 +45,20 @@ CSS custom properties on `:root` (`site/assets/css/styles.css`):
 
 - `--wrap` content max `1320px`, `.wrap` padding `0 20px`; main `.wrap`.
 - `8px` base rhythm; spacing tokens `--sp-1:8px`, `--sp-2:16px`, `--sp-3:24px`,
-  `--tap:44px`, `--stick-offset` (kept in sync with the sticky toolbar by `app.js`).
+  `--tap:44px`, `--stick-offset:12px` (small breathing room for deep links).
   `@page{size:A4;margin:12mm 10mm}` print.
 - `@media(max-width:900/760/640px)` responsive. `viewport-fit=cover`; `env(safe-area-inset-*)`
-  on `.wrap`, header, language switch and toolbar. Toolbar `position:sticky` (`--sp-3`
-  inset desktop, `12px` phone); search and action buttons wrap as one centered group on
-  desktop. Chips use `justify-content:safe center` and **wrap onto centered rows on
-  desktop/tablet**, so no scrollbar is needed and every filter is visible at once;
-  `scroll-margin`/`--stick-offset` follow the resulting toolbar height. Only phones
-  (`≤640px`) keep a single swipeable chip row. `.chips` hides its scrollbar in every
-  browser (`scrollbar-width:none` + `::-webkit-scrollbar`); swiping/keyboard scrolling
-  still works.
+  on `.wrap`, header, language switch and toolbar. Toolbar is **`position:static`**: it
+  scrolls away with the page instead of staying pinned (`--sp-3` inset desktop, `12px`
+  phone); search and action buttons wrap as one centered group on desktop. Chips use
+  `justify-content:safe center` and **wrap onto centered rows on desktop/tablet**, so no
+  scrollbar is needed and every filter is visible at once. Only phones (`≤640px`) keep a
+  single swipeable chip row. `.chips` hides its scrollbar in every browser
+  (`scrollbar-width:none` + `::-webkit-scrollbar`); swiping/keyboard scrolling still works.
   On phones (`≤640px`) the toolbar becomes a two-row 44px grid: full-width search above
   three icon-only action buttons plus the scrollable chip strip. The button labels stay
   in the DOM as visually-hidden accessible names. Short landscape (`≤900px` wide,
-  `≤520px` tall) makes the toolbar static so it cannot eat the viewport.
+  `≤520px` tall) drops the toolbar's negative margin so it cannot eat the viewport.
 - `.qa-list`, `.qgrid`, `.pdf-grid`, `.form-grid`, `.tblwrap` for tables (horizontal scroll,
   `tabindex="0"` for keyboard scrolling).
 
@@ -68,7 +67,7 @@ CSS custom properties on `:root` (`site/assets/css/styles.css`):
 - **`header`** gradient navy; `.badge`, `.sub`, `.meta`, `.header-contact`, `.header-brand`,
   `.brand-line`, logo + `apple-touch-icon`, `.lang-switch` (`.lang-btn`, `aria-pressed`,
   inline SVG flags, `focus-visible`), `.skip-link`.
-- **`.toolbar`** sticky: `.search` (icon, `input#q`, `.search-clear`), `.btn` (`.primary`),
+- **`.toolbar`** static: `.search` (icon, `input#q`, `.search-clear`), `.btn` (`.primary`),
   `.chips`/`.chip` (`.active`, `data-filter`, overflow-x), `#openAll/#closeAll/#printBtn`.
 - **`.cat`** section: `.cat-head`, `.cat-icon`, `.cat-sub`, `data-cat`, per-section `--sec`.
 - **`.qa`** `<details>`: `.qnum`, `.qtext`, `.plus`, `.ans`, `.src`, `.mark`, `.hint`, `.tblwrap`.
@@ -81,7 +80,7 @@ CSS custom properties on `:root` (`site/assets/css/styles.css`):
 
 ## Interaction
 
-- Collapsible `<details>`; `revealTarget`, `scrollToTarget` (toolbar offset), `openHashTarget`,
+- Collapsible `<details>`; `revealTarget`, `scrollToTarget` (12px gap), `openHashTarget`,
   deep links `#qa-…`/`#cat`, `history.pushState`, `href="#…"`.
 - **Search** accent-insensitive Greek, current-language only, combined with category filter,
   `empty` live region, `/` focus, `Esc`, `clearSearch`.
@@ -102,7 +101,7 @@ height, so emoji, plain text and links share one baseline (no one item sitting h
 Phone: interactive targets ≥44px (language buttons, chips, clear, links, action icons),
 16px form inputs/textarea to prevent iOS focus zoom, `-webkit-tap-highlight-color` and
 `:active` feedback on coarse pointers, safe-area-aware fixed back-to-top and skip link.
-Deep-link `scroll-margin-top` uses `--stick-offset` from measured toolbar height.
+Deep-link `scroll-margin-top` uses the fixed `--stick-offset:12px` (no sticky bar).
 
 ## Assets
 
