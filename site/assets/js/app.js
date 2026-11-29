@@ -118,8 +118,20 @@
   }));
 
   const toolbar = document.querySelector('.toolbar');
+  function stickyOffset(){
+    if (!toolbar) return 12;
+    const style = window.getComputedStyle(toolbar);
+    if (style.position !== 'sticky') return 12;
+    const top = parseFloat(style.top) || 0;
+    return top + toolbar.getBoundingClientRect().height + 12;
+  }
+  function syncStickyOffset(){
+    document.documentElement.style.setProperty('--stick-offset', Math.ceil(stickyOffset()) + 'px');
+  }
+  window.addEventListener('resize', syncStickyOffset, { passive: true });
+  syncStickyOffset();
   function scrollToTarget(target){
-    const offset = toolbar ? toolbar.getBoundingClientRect().height + 12 : 100;
+    const offset = stickyOffset();
     const top = target.getBoundingClientRect().top + window.scrollY - offset;
     window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
   }
