@@ -32,13 +32,13 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deploy1.outputs.page_url || steps.deploy2.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
       - name: Setup Pages
         id: pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
         with:
           # Try to enable GitHub Pages automatically (requires pages: write + a token that can enable Pages).
           # If this still fails, enable it manually: Settings → Pages → Source: GitHub Actions.
@@ -49,6 +49,20 @@ jobs:
         with:
           path: site
 
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      # GitHub Pages can intermittently report a final `deployment_failed` status
+      # (the "Deployment failed, try again later." annotation). v5 adds polling
+      # backoff/jitter; a second attempt recovers the usual one-off failure
+      # without waiting for a manual re-run.
+      - name: Deploy to GitHub Pages (attempt 1)
+        id: deploy1
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      - name: Wait before retry
+        if: steps.deploy1.outcome != 'success'
+        run: sleep 45
+
+      - name: Deploy to GitHub Pages (attempt 2)
+        id: deploy2
+        if: steps.deploy1.outcome != 'success'
+        uses: actions/deploy-pages@v5
