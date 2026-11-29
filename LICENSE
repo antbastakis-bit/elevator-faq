@@ -38,7 +38,6 @@ appreciated; for official interpretation contact the competent Directorate of De
 **Third-party materials in `site/assets/docs/`.** Some bundled PDFs are public Greek
 administrative documents (ΚΥΑ οικ. Φ.Α/9.2/Οικ.28425/1245/22-12-2008, ΦΕΚ 2604/Β) issued by
 Greek public authorities; they remain subject to the rights of the issuing authorities.
-Original prohibition signs are provided for reproduction; verify against current law.
 
 **Vendored skill.** `.opencode/skills/impeccable/` is **Impeccable** by Paul Bakaus, licensed
 **Apache-2.0**; see `.opencode/skills/impeccable/LICENSE` and `NOTICE.md`. It is not covered by
