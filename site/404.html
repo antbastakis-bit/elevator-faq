@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Η σελίδα δεν βρέθηκε · Page not found — Ανελκυστήρες</title>
+<meta name="description" content="Η σελίδα που ζητήσατε δεν υπάρχει. The page you requested does not exist.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d2138">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<main class="wrap" id="main" style="max-width:640px;padding:64px 20px">
+  <p class="badge">404</p>
+  <h1 class="i18n el">Η σελίδα δεν βρέθηκε</h1>
+  <h1 class="i18n en" hidden>Page not found</h1>
+  <p class="i18n el">Ο σύνδεσμος μπορεί να έχει αλλάξει ή να είναι λανθασμένος. Ο οδηγός για τους ανελκυστήρες υπάρχει εδώ:</p>
+  <p class="i18n en" hidden>The link may have changed or be incorrect. The elevator guide lives here:</p>
+  <p>
+    <a class="btn primary" href="./" id="home"><span class="i18n el">Επιστροφή στην αρχική</span><span class="i18n en" hidden>Back to home</span></a>
+  </p>
+</main>
+<script>
+(function(){
+  var base = location.pathname.indexOf('/elevator-faq/') === 0 ? '/elevator-faq/' : '/';
+  var home = document.getElementById('home');
+  if (home) home.setAttribute('href', base);
+  var el = /(^|[?&#])lang=en/i.test(location.search + location.hash) ||
+           (navigator.language || '').toLowerCase().indexOf('el') !== 0;
+  // default stays Greek; only honour explicit English request
+  var en = /(^|[?&#])lang=en/i.test(location.search + location.hash);
+  if (en) {
+    document.documentElement.lang = 'en';
+    document.querySelectorAll('.i18n.el').forEach(function(n){ n.hidden = true; });
+    document.querySelectorAll('.i18n.en').forEach(function(n){ n.hidden = false; });
+  }
+})();
+</script>
+</body>
+</html>
