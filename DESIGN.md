@@ -40,8 +40,13 @@ CSS custom properties on `:root` (`site/assets/css/styles.css`):
 ## Spacing & layout
 
 - `--wrap` content max `1320px`, `.wrap` padding `0 20px`; main `.wrap`.
-- `8px` base rhythm. `@page{size:A4;margin:12mm 10mm}` print.
-- `@media(max-width:900/760/640px)` responsive. Toolbar `position:sticky`.
+- `8px` base rhythm; spacing tokens `--sp-1:8px`, `--sp-2:16px`, `--sp-3:24px`.
+  `@page{size:A4;margin:12mm 10mm}` print.
+- `@media(max-width:900/760/640px)` responsive. Toolbar `position:sticky`, inset by
+  `--sp-3` (`--sp-2` on mobile) so search/actions/chips never touch its edges. Search and
+  action buttons wrap as one centered group; chips use `justify-content:safe center`,
+  keep horizontal scroll on narrow screens, and scroll focused chips inside the same inset.
+  Controls share a 44px minimum height.
 - `.qa-list`, `.qgrid`, `.pdf-grid`, `.form-grid`, `.tblwrap` for tables (horizontal scroll).
 
 ## Components (existing; reuse)
