@@ -87,11 +87,12 @@ CSS custom properties on `:root` (`site/assets/css/styles.css`):
   `empty` live region, `/` focus, `Esc`, `clearSearch`.
 - **Language** `setLang`, persisted `faq-lang`, `aria-pressed`, `applyLangAttributes`.
 - **Print** `beforeprint`/`afterprint`, `syncPrintLang`, auto-expand, print button.
-- **Contact** `mailto:` + Clipboard API + `esc()`, `form.reportValidity`, no server. Submit
-  copies the full message automatically (Clipboard API with `execCommand` fallback), shows the
-  escaped fallback link, scrolls it into view, and opens the mail client via a temporary anchor
-  (more reliable than `window.location.href` for external protocols). If copying is blocked,
-  the status shows a selectable textarea.
+- **Contact** `mailto:` + user-clicked Gmail compose link + Clipboard API + `esc()`,
+  `form.reportValidity`, no server. Submit copies the full message automatically (Clipboard API
+  with `execCommand` fallback), shows escaped mailto/Gmail links, scrolls the status into view,
+  and opens the mail client via a temporary anchor. The Gmail URL is only followed on click, so
+  nothing external loads automatically. If no mail handler exists, the Gmail link works in the
+  browser; if copying is blocked, the status shows a selectable textarea.
 - **Back-to-top**, `prefers-reduced-motion`, focus management.
 - **localStorage** `faq-lang`, `faq-visits` in `try/catch`; no cookies; local-only counter.
 

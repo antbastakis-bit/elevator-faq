@@ -18,9 +18,9 @@
       logoAlt: 'Λογότυπο Αντώνη Μπαστάκη — Διπλ. Μηχανολόγος Μηχανικός',
       cardAlt: 'Επαγγελματική κάρτα Αντώνη Μπαστάκη',
       name: 'Ονοματεπώνυμο: ', phone: 'Τηλέφωνο: ', to: 'Προς: ',
-      ready: (url, hint) => 'Το μήνυμα είναι έτοιμο. <a href="' + esc(url) + '">Ανοίξτε το πρόγραμμα e-mail σας ↗</a>' +
+      ready: (url, webmail, hint) => 'Το μήνυμα είναι έτοιμο. <a href="' + esc(webmail) + '" target="_blank" rel="noopener">Άνοιγμα στο Gmail ↗</a> · <a href="' + esc(url) + '">Πρόγραμμα e-mail ↗</a>' +
              (hint ? '<span class="small">' + hint + '</span>' : ''),
-      autoCopied: 'Αντιγράφηκε αυτόματα. Αν το πρόγραμμα e-mail δεν άνοιξε, επικολλήστε το μήνυμα εκεί.',
+      autoCopied: 'Αντιγράφηκε αυτόματα. Αν δεν άνοιξε κάτι, επικολλήστε το μήνυμα στο Gmail ή στο πρόγραμμά σας.',
       autoFailed: text => 'Δεν ήταν δυνατή η αυτόματη αντιγραφή. Επιλέξτε και αντιγράψτε το κείμενο:' +
               '<textarea readonly rows="6">' + esc(text) + '</textarea>',
       copied: 'Το μήνυμα αντιγράφηκε. Μπορείτε να το επικολλήσετε σε όποιο e-mail πρόγραμμα χρησιμοποιείτε.',
@@ -36,9 +36,9 @@
       logoAlt: 'Antonis Bastakis logo — Dipl. Mechanical Engineer',
       cardAlt: 'Business card of Antonis Bastakis',
       name: 'Full name: ', phone: 'Telephone: ', to: 'To: ',
-      ready: (url, hint) => 'Your message is ready. <a href="' + esc(url) + '">Open your e-mail program ↗</a>' +
+      ready: (url, webmail, hint) => 'Your message is ready. <a href="' + esc(webmail) + '" target="_blank" rel="noopener">Open in Gmail ↗</a> · <a href="' + esc(url) + '">E-mail program ↗</a>' +
              (hint ? '<span class="small">' + hint + '</span>' : ''),
-      autoCopied: 'Copied automatically. If your e-mail program did not open, paste the message there.',
+      autoCopied: 'Copied automatically. If nothing opened, paste the message into Gmail or your mail program.',
       autoFailed: text => 'Automatic copying was not possible. Select and copy the text below:' +
               '<textarea readonly rows="6">' + esc(text) + '</textarea>',
       copied: 'Message copied. You can paste it into any e-mail program you use.',
@@ -194,7 +194,9 @@
                    'E-mail: ' + val('cf-email') + '\n' +
                    L.phone + (val('cf-phone') || '-') + '\n\n' + val('cf-message');
       const url = 'mailto:' + addr + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-      return { body: body, url: url };
+      const webmail = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(addr) +
+                      '&su=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      return { body: body, url: url, webmail: webmail };
     };
     const show = html => {
       status.innerHTML = html;
@@ -232,14 +234,14 @@
       const data = build();
       const text = fullText(data.body);
       const copyDone = copyText(text);
-      show(L.ready(data.url));
+      show(L.ready(data.url, data.webmail));
       const link = document.createElement('a');
       link.href = data.url;
       link.hidden = true;
       document.body.appendChild(link);
       link.click();
       link.remove();
-      copyDone.then(ok => show(L.ready(data.url, ok ? L.autoCopied : L.autoFailed(text))));
+      copyDone.then(ok => show(L.ready(data.url, data.webmail, ok ? L.autoCopied : L.autoFailed(text))));
     });
 
     document.getElementById('copyMsg').addEventListener('click', async () => {

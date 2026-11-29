@@ -60,9 +60,9 @@ See [Deployment](#deployment).
 - **SEO**: per-page title/description, Open Graph + Twitter, `theme-color`, JSON-LD `WebSite`,
   `favicon.svg`, `apple-touch-icon`, `site.webmanifest`, `robots.txt`, `404.html`.
 - **Privacy**: no cookies, no third-party tracking, no external scripts/images. The contact form
-  does **not** send data to any server — it composes a `mailto:` in the visitor's own mail client,
-  copies the message automatically on submit (with a manual fallback), and "copy message" uses the
-  Clipboard API. Visit counting is **local-only** (`localStorage`).
+  does **not** send data to any server — it offers a `mailto:` for the visitor's own mail client,
+  an optional user-clicked Gmail compose link, and copies the message automatically on submit
+  (with a manual fallback). Visit counting is **local-only** (`localStorage`).
 - **Related documents**: bundled PDFs (KYA 28425/2008, ΦΕΚ 2604/Β) in `site/assets/docs/`.
 - **Repo hygiene**: `README`, `CONTRIBUTING`, `AGENTS.md`, `PRODUCT.md`, `DESIGN.md`, `LICENSE`,
   `.editorconfig`, `.gitattributes`, `.gitignore`, link checker, CI + Pages workflows.
