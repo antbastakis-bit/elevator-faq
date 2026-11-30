@@ -114,7 +114,8 @@ Deep-link `scroll-margin-top` uses the fixed `--stick-offset:12px` (no sticky ba
 - `site/assets/img/`: `logo.png` (485×220), `business-card.jpg`, `contact-logo.jpg`,
   `apple-touch-icon.png` (180), `kya-28425-2008-preview.webp`, `fek-2604-b-preview.webp`.
 - `site/assets/docs/`: `kya-28425-2008.pdf`, `fek-2604-b.pdf`.
-- `favicon.svg`, `site.webmanifest`, `robots.txt`, `404.html`, `_headers`, `.nojekyll`.
+- `favicon.svg`, `site.webmanifest`, `robots.txt`, `sitemap.xml`, `404.html`, `_headers`,
+  `.nojekyll`.
 - Logo on navy; no new icons unless needed; `aria-hidden` decorative SVG.
 
 ## Print

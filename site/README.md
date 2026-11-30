@@ -21,6 +21,7 @@ site/
 ├── favicon.svg
 ├── site.webmanifest      # PWA manifest
 ├── robots.txt
+├── sitemap.xml           # canonical URL for search engines
 ├── .nojekyll             # GitHub Pages: don't run Jekyll
 ├── _headers              # security/cache headers for Netlify/Cloudflare (ignored by Pages)
 └── assets/
@@ -37,8 +38,15 @@ site/
   site works at `/`, at `/elevator-faq/`, and on custom domains without changes.
 - Deep links: `#<category-id>`, `#qa-<id>`, `#main`, `#related-docs`, `#epikoinonia`.
 - Language: `?` not used; choice persists in `localStorage['faq-lang']`. Default `el`.
-- No `canonical` is hardcoded so it stays correct on any domain; add `<link rel="canonical">`,
-  `og:url`, and a `Sitemap:` line in `robots.txt` when you know your final URL.
+- The canonical URL, `og:url`, and sitemap are pinned to the GitHub Pages deployment:
+  `https://antbastakis-bit.github.io/elevator-faq/`. Update them together if the site moves to a
+  custom domain.
+
+## Search engines
+
+`robots.txt` and `sitemap.xml` are ready. After the first deploy, add the site as a URL-prefix
+property in Google Search Console (HTML meta tag or verification file), then submit
+`https://antbastakis-bit.github.io/elevator-faq/sitemap.xml` and request indexing for the homepage.
 
 ## Privacy & safety
 

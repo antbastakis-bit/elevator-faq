@@ -57,8 +57,9 @@ See [Deployment](#deployment).
   focus management, skip link, `prefers-reduced-motion`.
 - **Accessible**: semantic landmarks, labelled controls, `aria-pressed`, `aria-live`, `lang`
   attributes on bilingual spans, focus-visible styling, `role="status"`, alt text, `noscript`-safe.
-- **SEO**: per-page title/description, Open Graph + Twitter, `theme-color`, JSON-LD `WebSite`,
-  `favicon.svg`, `apple-touch-icon`, `site.webmanifest`, `robots.txt`, `404.html`.
+- **SEO**: canonical URL, per-page title/description, Open Graph + Twitter, `theme-color`,
+  JSON-LD `WebSite`, `sitemap.xml`, `robots.txt`, `favicon.svg`, `apple-touch-icon`,
+  `site.webmanifest`, `404.html`.
 - **Privacy**: no cookies, no third-party tracking, no external scripts/images. The contact form
   does **not** send data to any server — it offers a `mailto:` for the visitor's own mail client,
   an optional user-clicked Gmail compose link, and copies the message automatically on submit
