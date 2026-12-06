@@ -30,8 +30,10 @@ See [`PRODUCT.md`](PRODUCT.md) and [`DESIGN.md`](DESIGN.md) (Impeccable context)
 - **Accessibility:** labelled inputs, `aria-pressed`, `aria-live`, `role`, `lang`, `alt`,
   `width`/`height`, focus-visible, `prefers-reduced-motion`, `<noscript>`-safe. `[hidden]` must
   stay `display:none !important`.
-- **Privacy:** contact form stays `mailto:` + Clipboard API; no submissions to any server; visit
-  counter stays `localStorage`-only; no new external requests. Wrap `localStorage` in `try/catch`.
+- **Privacy:** contact form stays `mailto:` + Clipboard API; no submissions to any server. The
+  footer total is the only external request and must stay our own first-party Cloudflare Worker
+  (`counter/`): no cookies, no IP storage, no third-party scripts/analytics. Wrap `localStorage`
+  in `try/catch`.
 - **Don't remove the vendored Impeccable skill** (`.opencode/skills/impeccable/`) unless asked;
   keep its `LICENSE`/`NOTICE.md`/`VERSION`.
 - **Keep Greek content correct** (Greek letters, accents, final sigma `ς`, «» quotes, `άρθρο`,

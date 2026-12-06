@@ -94,7 +94,9 @@ CSS custom properties on `:root` (`site/assets/css/styles.css`):
   nothing external loads automatically. If no mail handler exists, the Gmail link works in the
   browser; if copying is blocked, the status shows a selectable textarea.
 - **Back-to-top**, `prefers-reduced-motion`, focus management.
-- **localStorage** `faq-lang`, `faq-visits` in `try/catch`; no cookies; local-only counter.
+- **localStorage** `faq-lang` in `try/catch`; no cookies. The footer total comes from the
+  first-party Cloudflare Worker in `counter/` (day-scoped salted hash, no IP stored); the row
+  stays hidden until a value arrives and if the request fails.
 
 ## Accessibility
 

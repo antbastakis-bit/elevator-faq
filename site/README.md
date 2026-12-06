@@ -50,5 +50,7 @@ property in Google Search Console (HTML meta tag or verification file), then sub
 
 ## Privacy & safety
 
-No cookies, no third-party scripts/images, no analytics. Contact form = `mailto:` + clipboard,
-never submitted. `localStorage` is wrapped in `try/catch`. See `../DESIGN.md` / `../PRODUCT.md`.
+No cookies, no third-party scripts/images, no analytics. The footer total is served by our own
+Cloudflare Worker (`../counter/`); it stores no IP addresses (only a day-scoped salted hash) and
+sets no cookies. Contact form = `mailto:` + clipboard, never submitted. `localStorage` is wrapped
+in `try/catch`. See `../DESIGN.md` / `../PRODUCT.md`.

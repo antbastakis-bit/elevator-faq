@@ -8,6 +8,18 @@
   const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   let active = 'all';
 
+  // Total visits, served by our own Cloudflare Worker (see counter/).
+  // Leave empty to keep the footer row hidden (local preview without a server).
+  const VISITS_ENDPOINT = 'https://elevator-faq-counter.antbastakis.workers.dev/hit';
+  let visitsValue = null;
+  function formatVisits() {
+    const out = document.getElementById('visitCount');
+    if (!out || visitsValue === null) return;
+    const locale = document.documentElement.lang === 'en' ? 'en-GB' : 'el-GR';
+    try { out.textContent = new Intl.NumberFormat(locale).format(visitsValue); }
+    catch (e) { out.textContent = String(visitsValue); }
+  }
+
   const I18N = {
     el: {
       title: 'Ανελκυστήρες — Ερωτήσεις & Απαντήσεις',
@@ -78,6 +90,7 @@
     if (!L) return;
     document.documentElement.lang = next;
     document.querySelectorAll('.i18n').forEach(n => { n.hidden = !n.classList.contains(next); });
+    formatVisits();
     document.title = L.title;
     const meta = document.querySelector('meta[name="description"]');
     if (meta) meta.setAttribute('content', L.description);
@@ -254,14 +267,24 @@
   }
 
   (function(){
-    let n = 1;
-    try {
-      n = parseInt(localStorage.getItem('faq-visits') || '0', 10) + 1;
-      if (!Number.isFinite(n) || n < 1) n = 1;
-      localStorage.setItem('faq-visits', String(n));
-    } catch(e) {}
+    const row = document.getElementById('visits');
     const out = document.getElementById('visitCount');
-    if (out) out.textContent = String(n);
+    if (!row || !out || !VISITS_ENDPOINT) return;
+    fetch(VISITS_ENDPOINT, {
+      mode: 'cors',
+      credentials: 'omit',
+      cache: 'no-store',
+      referrerPolicy: 'no-referrer'
+    })
+      .then(r => r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)))
+      .then(d => {
+        const n = Number(d && d.visits);
+        if (!Number.isFinite(n) || n < 0) throw new Error('Unexpected payload');
+        visitsValue = n;
+        formatVisits();
+        row.hidden = false;
+      })
+      .catch(() => { row.hidden = true; });
   })();
 
   let initial = 'el';

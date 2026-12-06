@@ -1,0 +1,19 @@
+# Deploy with: npx wrangler deploy   (from this directory)
+# The secret VISITOR_SALT is set once with: npx wrangler secret put VISITOR_SALT
+# See README.md for the dashboard / REST API alternatives.
+
+name = "elevator-faq-counter"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[durable_objects]
+bindings = [{ name = "COUNTER", class_name = "VisitCounter" }]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["VisitCounter"]
+
+[vars]
+# Only these browser origins may call the counter. Add a custom domain here if
+# one is ever used. Paths are not part of an origin.
+ALLOWED_ORIGINS = "https://antbastakis-bit.github.io"

@@ -63,7 +63,9 @@ See [Deployment](#deployment).
 - **Privacy**: no cookies, no third-party tracking, no external scripts/images. The contact form
   does **not** send data to any server — it offers a `mailto:` for the visitor's own mail client,
   an optional user-clicked Gmail compose link, and copies the message automatically on submit
-  (with a manual fallback). Visit counting is **local-only** (`localStorage`).
+  (with a manual fallback). The footer total is served by our **own** Cloudflare Worker
+  ([`counter/`](counter/)): it sets no cookies and stores no IP addresses (a salted, day-scoped
+  hash is used once per visitor per day).
 - **Related documents**: bundled PDFs (KYA 28425/2008, ΦΕΚ 2604/Β) in `site/assets/docs/`.
 - **Repo hygiene**: `README`, `CONTRIBUTING`, `AGENTS.md`, `PRODUCT.md`, `DESIGN.md`, `LICENSE`,
   `.editorconfig`, `.gitattributes`, `.gitignore`, link checker, CI + Pages workflows.
@@ -85,6 +87,10 @@ See [Deployment](#deployment).
 ├── .opencode/
 │   ├── commands/impeccable.md   # /impeccable command
 │   └── skills/impeccable/       # vendored Impeccable skill (Apache-2.0)
+├── counter/                  # Cloudflare Worker for the total visit counter
+│   ├── worker.js             # Durable Object + CORS + daily salted hash
+│   ├── wrangler.toml
+│   └── README.md             # deploy / reset / privacy notes
 ├── scripts/
 │   ├── serve.mjs             # zero-dependency static server
 │   └── check-links.mjs       # verifies every local href/src resolves
