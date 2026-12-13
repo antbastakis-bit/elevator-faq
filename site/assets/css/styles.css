@@ -46,6 +46,7 @@ header p.sub{margin:12px 0 0;max-width:680px;color:#c9dae8;font-size:1.03rem}
 .header-grid{display:flex;gap:40px;align-items:center;justify-content:space-between}
 .header-copy{flex:1;min-width:0}
 .header-brand{flex:0 0 330px;order:-1;text-align:center;position:relative;z-index:1}
+.header-brand picture{display:block}
 .header-brand:before{content:"";position:absolute;inset:6px -14px 26px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(125,195,240,.22),rgba(125,195,240,0) 70%);filter:blur(5px);z-index:-1;pointer-events:none}
 .header-brand img{width:100%;max-width:330px;height:auto;display:block;margin:0 auto;filter:drop-shadow(0 5px 12px rgba(0,0,0,.35))}
 .brand-line{margin:10px auto 0;max-width:330px;text-align:center;border-top:1px solid rgba(255,255,255,.22);padding-top:10px}

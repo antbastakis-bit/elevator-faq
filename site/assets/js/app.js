@@ -22,8 +22,8 @@
 
   const I18N = {
     el: {
-      title: 'Ανελκυστήρες — Ερωτήσεις & Απαντήσεις',
-      description: 'Οδηγός ερωτήσεων και απαντήσεων για ανελκυστήρες: νομοθεσία, έλεγχοι, συντήρηση, ασφάλεια, μη συμμορφώσεις.',
+      title: 'Ανελκυστήρες: περιοδικός έλεγχος, συντήρηση & άδεια (ΚΥΑ 28425)',
+      description: 'Περιοδικός έλεγχος, συντήρηση, άδεια, Μητρώο και μη συμμορφώσεις ανελκυστήρων: 62 απαντήσεις με αναφορές στην ΚΥΑ 28425/2008.',
       placeholder: 'Αναζήτηση, π.χ. «60 ημέρες», «αναβατόριο», «ατύχημα»…',
       clear: 'Καθαρισμός αναζήτησης',
       toTop: 'Επιστροφή στην κορυφή',
@@ -40,8 +40,8 @@
               '<textarea readonly rows="6">' + esc(text) + '</textarea>'
     },
     en: {
-      title: 'Elevators — Questions & Answers',
-      description: 'Questions and answers guide for elevators: legislation, inspections, maintenance, safety and non-compliance.',
+      title: 'Elevators: periodic inspection, maintenance & permits (KYA 28425)',
+      description: 'Periodic inspection, maintenance, permits, register and non-compliance for elevators: 62 answers with references to KYA 28425/2008.',
       placeholder: 'Search, e.g. "60 days", "inspector", "accident"…',
       clear: 'Clear search',
       toTop: 'Back to top',
